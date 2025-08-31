@@ -1,0 +1,106 @@
+name: Publish Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Package to publish (login, admin, or all)'
+        required: true
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - login
+          - admin
+      version:
+        description: 'Version to publish (e.g., 1.0.0)'
+        required: false
+        type: string
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          registry-url: 'https://registry.npmjs.org'
+      
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+      
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      
+      - name: Run tests
+        run: pnpm test:packages
+      
+      - name: Build packages
+        run: pnpm build:packages
+      
+      - name: Publish to npm
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ "${{ github.event.inputs.package }}" = "all" ]; then
+              pnpm publish:all
+            else
+              pnpm publish:${{ github.event.inputs.package }}
+            fi
+          else
+            pnpm publish:all
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: actions/create-release@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ github.ref }}
+          release_name: Release ${{ github.ref }}
+          body: |
+            ## 🚀 New Release
+            
+            This release includes updates to the following packages:
+            
+            ### @project/login
+            - Enterprise-grade React login components
+            - Authentication utilities
+            - TypeScript support
+            
+            ### @project/admin
+            - Admin dashboard components
+            - User management system
+            - Role-based access control
+            
+            ## 📦 Installation
+            
+            ```bash
+            npm install @project/login @project/admin
+            ```
+            
+            ## 🔗 Documentation
+            
+            - [Login Package Documentation](./packages/login/README.md)
+            - [Admin Package Documentation](./packages/admin/README.md)
+            - [Usage Examples](./examples/standalone-usage.md)
+          draft: false
+          prerelease: false

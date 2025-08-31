@@ -1,0 +1,35 @@
+# Source files
+src/
+*.ts
+*.tsx
+!*.d.ts
+
+# Development files
+.vscode/
+.idea/
+*.log
+*.tmp
+
+# Build tools
+vite.config.ts
+vitest.config.ts
+tsconfig.json
+.eslintrc.js
+.prettierrc
+
+# Test files
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+test-setup.ts
+
+# Development dependencies
+node_modules/
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+README.md

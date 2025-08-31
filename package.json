@@ -1,0 +1,53 @@
+{
+  "name": "react-enterprise-monorepo",
+  "version": "1.0.0",
+  "private": true,
+
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "type-check": "turbo run type-check",
+    "publish:login": "node scripts/publish-packages.js publish login",
+    "publish:admin": "node scripts/publish-packages.js publish admin",
+    "publish:all": "node scripts/publish-packages.js publish-all",
+    "build:packages": "node scripts/publish-packages.js build",
+    "test:packages": "node scripts/publish-packages.js test",
+    "version:bump": "node scripts/version-manager.js bump",
+    "version:status": "node scripts/version-manager.js status",
+    "version:release": "node scripts/version-manager.js release",
+    "version:push": "node scripts/version-manager.js push",
+    "export:admin": "node scripts/export-package.js admin",
+    "export:login": "node scripts/export-package.js login",
+    "export:all": "node scripts/export-package.js admin && node scripts/export-package.js login"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.1.5",
+    "@testing-library/react": "^14.1.2",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@typescript-eslint/eslint-plugin": "^6.14.0",
+    "@typescript-eslint/parser": "^6.14.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.55.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "jsdom": "^23.0.1",
+    "postcss": "^8.4.32",
+    "prettier": "^3.1.1",
+    "tailwindcss": "^3.3.6",
+    "turbo": "^1.11.3",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10",
+    "vitest": "^1.0.4"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "yarn": ">=1.22.0"
+  }
+}
